@@ -1,0 +1,8 @@
+[project]
+name = "clausetriage"
+version = "0.1.0"
+description = "Clause triage for contract intake on CUAD: which clauses need a lawyer, and how much reading a ranker saves"
+requires-python = ">=3.9"
+dependencies = ["numpy", "scikit-learn"]
+license = {text = "MIT"}
+authors = [{name = "Muzammal Hussain"}]

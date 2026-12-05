@@ -1,0 +1,433 @@
+{
+ "n_train": 408,
+ "n_test": 102,
+ "n_categories": 37,
+ "test_sentences": 28984,
+ "models": {
+  "describe": {
+   "macro_auroc": 0.8107755639159195,
+   "macro_hit@3": 0.3902252381520366,
+   "by_k": {
+    "1": {
+     "recall": 0.17559863169897377,
+     "reading": 0.07386834115374
+    },
+    "3": {
+     "recall": 0.4070695553021665,
+     "reading": 0.17216395252553132
+    },
+    "5": {
+     "recall": 0.508551881413911,
+     "reading": 0.24278912503450178
+    },
+    "10": {
+     "recall": 0.6385404789053591,
+     "reading": 0.35592050786640905
+    }
+   },
+   "per_category": {
+    "Affiliate License-Licensee": {
+     "n_with": 12,
+     "auroc": 0.8092592592592593,
+     "hit@3": 0.08333333333333333
+    },
+    "Affiliate License-Licensor": {
+     "n_with": 6,
+     "auroc": 0.8810763888888887,
+     "hit@3": 0.0
+    },
+    "Anti-Assignment": {
+     "n_with": 72,
+     "auroc": 0.8819444444444445,
+     "hit@3": 0.7083333333333334
+    },
+    "Audit Rights": {
+     "n_with": 38,
+     "auroc": 0.8760279605263158,
+     "hit@3": 0.5263157894736842
+    },
+    "Cap On Liability": {
+     "n_with": 44,
+     "auroc": 0.8332680250783698,
+     "hit@3": 0.3409090909090909
+    },
+    "Change Of Control": {
+     "n_with": 26,
+     "auroc": 0.7851720647773279,
+     "hit@3": 0.5
+    },
+    "Competitive Restriction Exception": {
+     "n_with": 16,
+     "auroc": 0.8615552325581396,
+     "hit@3": 0.0625
+    },
+    "Covenant Not To Sue": {
+     "n_with": 24,
+     "auroc": 0.5662393162393162,
+     "hit@3": 0.08333333333333333
+    },
+    "Exclusivity": {
+     "n_with": 33,
+     "auroc": 0.7116820377689944,
+     "hit@3": 0.06060606060606061
+    },
+    "Expiration Date": {
+     "n_with": 78,
+     "auroc": 0.8210470085470085,
+     "hit@3": 0.5128205128205128
+    },
+    "Governing Law": {
+     "n_with": 83,
+     "auroc": 0.9537095751426761,
+     "hit@3": 0.4819277108433735
+    },
+    "Insurance": {
+     "n_with": 32,
+     "auroc": 0.9308035714285714,
+     "hit@3": 0.8125
+    },
+    "Ip Ownership Assignment": {
+     "n_with": 23,
+     "auroc": 0.7311502476609797,
+     "hit@3": 0.08695652173913043
+    },
+    "Irrevocable Or Perpetual License": {
+     "n_with": 13,
+     "auroc": 0.8980121002592913,
+     "hit@3": 1.0
+    },
+    "Joint Ip Ownership": {
+     "n_with": 7,
+     "auroc": 0.8744360902255639,
+     "hit@3": 0.2857142857142857
+    },
+    "License Grant": {
+     "n_with": 50,
+     "auroc": 0.8726923076923077,
+     "hit@3": 0.32
+    },
+    "Liquidated Damages": {
+     "n_with": 14,
+     "auroc": 0.8015422077922078,
+     "hit@3": 0.42857142857142855
+    },
+    "Minimum Commitment": {
+     "n_with": 32,
+     "auroc": 0.8345982142857142,
+     "hit@3": 0.59375
+    },
+    "Most Favored Nation": {
+     "n_with": 3,
+     "auroc": 0.6734006734006733,
+     "hit@3": 0.3333333333333333
+    },
+    "No-Solicit Of Customers": {
+     "n_with": 7,
+     "auroc": 0.956390977443609,
+     "hit@3": 0.42857142857142855
+    },
+    "No-Solicit Of Employees": {
+     "n_with": 10,
+     "auroc": 0.9315217391304348,
+     "hit@3": 0.7
+    },
+    "Non-Compete": {
+     "n_with": 23,
+     "auroc": 0.8200330214639515,
+     "hit@3": 0.2608695652173913
+    },
+    "Non-Disparagement": {
+     "n_with": 7,
+     "auroc": 0.8037593984962406,
+     "hit@3": 0.42857142857142855
+    },
+    "Non-Transferable License": {
+     "n_with": 22,
+     "auroc": 0.8443181818181819,
+     "hit@3": 0.5909090909090909
+    },
+    "Notice Period To Terminate Renewal": {
+     "n_with": 16,
+     "auroc": 0.7619912790697674,
+     "hit@3": 0.5
+    },
+    "Post-Termination Services": {
+     "n_with": 29,
+     "auroc": 0.7085498346717053,
+     "hit@3": 0.20689655172413793
+    },
+    "Price Restrictions": {
+     "n_with": 0,
+     "auroc": NaN,
+     "hit@3": NaN
+    },
+    "Renewal Term": {
+     "n_with": 26,
+     "auroc": 0.8615890688259109,
+     "hit@3": 0.46153846153846156
+    },
+    "Revenue/Profit Sharing": {
+     "n_with": 35,
+     "auroc": 0.7046908315565032,
+     "hit@3": 0.14285714285714285
+    },
+    "Rofr/Rofo/Rofn": {
+     "n_with": 17,
+     "auroc": 0.8013840830449828,
+     "hit@3": 0.4117647058823529
+    },
+    "Source Code Escrow": {
+     "n_with": 1,
+     "auroc": 1.0,
+     "hit@3": 1.0
+    },
+    "Termination For Convenience": {
+     "n_with": 29,
+     "auroc": 0.7470477090222012,
+     "hit@3": 0.2413793103448276
+    },
+    "Third Party Beneficiary": {
+     "n_with": 6,
+     "auroc": 0.7725694444444444,
+     "hit@3": 0.3333333333333333
+    },
+    "Uncapped Liability": {
+     "n_with": 13,
+     "auroc": 0.7675021607605877,
+     "hit@3": 0.15384615384615385
+    },
+    "Unlimited/All-You-Can-Eat-License": {
+     "n_with": 3,
+     "auroc": 0.7643097643097643,
+     "hit@3": 0.6666666666666666
+    },
+    "Volume Restriction": {
+     "n_with": 17,
+     "auroc": 0.5636678200692041,
+     "hit@3": 0.0
+    },
+    "Warranty Duration": {
+     "n_with": 10,
+     "auroc": 0.7809782608695652,
+     "hit@3": 0.3
+    }
+   }
+  },
+  "supervised": {
+   "macro_auroc": 0.926538175842324,
+   "macro_hit@3": 0.8548635061072996,
+   "by_k": {
+    "1": {
+     "recall": 0.7765108323831242,
+     "reading": 0.08980817002484129
+    },
+    "3": {
+     "recall": 0.9030786773090079,
+     "reading": 0.21087496549820592
+    },
+    "5": {
+     "recall": 0.9372862029646523,
+     "reading": 0.29899254761247585
+    },
+    "10": {
+     "recall": 0.9612314709236032,
+     "reading": 0.4477642837427546
+    }
+   },
+   "per_category": {
+    "Affiliate License-Licensee": {
+     "n_with": 12,
+     "auroc": 0.8703703703703703,
+     "hit@3": 0.8333333333333334
+    },
+    "Affiliate License-Licensor": {
+     "n_with": 6,
+     "auroc": 0.9114583333333333,
+     "hit@3": 1.0
+    },
+    "Anti-Assignment": {
+     "n_with": 72,
+     "auroc": 0.9902777777777777,
+     "hit@3": 1.0
+    },
+    "Audit Rights": {
+     "n_with": 38,
+     "auroc": 0.9761513157894737,
+     "hit@3": 0.9736842105263158
+    },
+    "Cap On Liability": {
+     "n_with": 44,
+     "auroc": 0.9860893416927901,
+     "hit@3": 0.9772727272727273
+    },
+    "Change Of Control": {
+     "n_with": 26,
+     "auroc": 0.8942307692307693,
+     "hit@3": 0.9615384615384616
+    },
+    "Competitive Restriction Exception": {
+     "n_with": 16,
+     "auroc": 0.8757267441860465,
+     "hit@3": 0.75
+    },
+    "Covenant Not To Sue": {
+     "n_with": 24,
+     "auroc": 0.9919871794871795,
+     "hit@3": 1.0
+    },
+    "Exclusivity": {
+     "n_with": 33,
+     "auroc": 0.8851559068950373,
+     "hit@3": 0.8181818181818182
+    },
+    "Expiration Date": {
+     "n_with": 78,
+     "auroc": 0.9807692307692308,
+     "hit@3": 0.9615384615384616
+    },
+    "Governing Law": {
+     "n_with": 83,
+     "auroc": 0.9968294229549778,
+     "hit@3": 1.0
+    },
+    "Insurance": {
+     "n_with": 32,
+     "auroc": 0.9808035714285714,
+     "hit@3": 0.90625
+    },
+    "Ip Ownership Assignment": {
+     "n_with": 23,
+     "auroc": 0.9053384700055035,
+     "hit@3": 0.8695652173913043
+    },
+    "Irrevocable Or Perpetual License": {
+     "n_with": 13,
+     "auroc": 0.9170267934312878,
+     "hit@3": 0.9230769230769231
+    },
+    "Joint Ip Ownership": {
+     "n_with": 7,
+     "auroc": 0.968421052631579,
+     "hit@3": 1.0
+    },
+    "License Grant": {
+     "n_with": 50,
+     "auroc": 0.9607692307692308,
+     "hit@3": 0.9
+    },
+    "Liquidated Damages": {
+     "n_with": 14,
+     "auroc": 0.8952922077922078,
+     "hit@3": 0.35714285714285715
+    },
+    "Minimum Commitment": {
+     "n_with": 32,
+     "auroc": 0.9535714285714286,
+     "hit@3": 0.75
+    },
+    "Most Favored Nation": {
+     "n_with": 3,
+     "auroc": 0.8585858585858587,
+     "hit@3": 0.6666666666666666
+    },
+    "No-Solicit Of Customers": {
+     "n_with": 7,
+     "auroc": 0.9338345864661655,
+     "hit@3": 0.8571428571428571
+    },
+    "No-Solicit Of Employees": {
+     "n_with": 10,
+     "auroc": 0.991304347826087,
+     "hit@3": 1.0
+    },
+    "Non-Compete": {
+     "n_with": 23,
+     "auroc": 0.9193725921849202,
+     "hit@3": 0.9130434782608695
+    },
+    "Non-Disparagement": {
+     "n_with": 7,
+     "auroc": 0.8631578947368421,
+     "hit@3": 1.0
+    },
+    "Non-Transferable License": {
+     "n_with": 22,
+     "auroc": 0.9460227272727273,
+     "hit@3": 0.8181818181818182
+    },
+    "Notice Period To Terminate Renewal": {
+     "n_with": 16,
+     "auroc": 0.9484011627906977,
+     "hit@3": 0.9375
+    },
+    "Post-Termination Services": {
+     "n_with": 29,
+     "auroc": 0.8521492678318374,
+     "hit@3": 0.6896551724137931
+    },
+    "Price Restrictions": {
+     "n_with": 0,
+     "auroc": NaN,
+     "hit@3": NaN
+    },
+    "Renewal Term": {
+     "n_with": 26,
+     "auroc": 0.9827935222672064,
+     "hit@3": 1.0
+    },
+    "Revenue/Profit Sharing": {
+     "n_with": 35,
+     "auroc": 0.8842217484008529,
+     "hit@3": 0.8
+    },
+    "Rofr/Rofo/Rofn": {
+     "n_with": 17,
+     "auroc": 0.9134948096885812,
+     "hit@3": 0.8235294117647058
+    },
+    "Source Code Escrow": {
+     "n_with": 1,
+     "auroc": 0.9900990099009901,
+     "hit@3": 0.0
+    },
+    "Termination For Convenience": {
+     "n_with": 29,
+     "auroc": 0.8932451582427964,
+     "hit@3": 1.0
+    },
+    "Third Party Beneficiary": {
+     "n_with": 6,
+     "auroc": 0.828125,
+     "hit@3": 1.0
+    },
+    "Uncapped Liability": {
+     "n_with": 13,
+     "auroc": 0.9498703543647364,
+     "hit@3": 0.9230769230769231
+    },
+    "Unlimited/All-You-Can-Eat-License": {
+     "n_with": 3,
+     "auroc": 0.797979797979798,
+     "hit@3": 1.0
+    },
+    "Volume Restriction": {
+     "n_with": 17,
+     "auroc": 0.8934256055363321,
+     "hit@3": 0.7647058823529411
+    },
+    "Warranty Duration": {
+     "n_with": 10,
+     "auroc": 0.9690217391304348,
+     "hit@3": 0.6
+    }
+   }
+  }
+ },
+ "supervised_minus_describe_recall@3": [
+  0.460053471963489,
+  [
+   0.4118818396908379,
+   0.5113282687019954
+  ]
+ ]
+}
