@@ -16,7 +16,7 @@ parties, agreement date, effective date) are left out, which leaves **37 clause 
 test set (102 contracts); the other 408 are for training. The data is downloaded from the authors' GitHub repository
 into `data/` and is not committed.
 
-Each contract is split into sentence-like units (34,000+ in the test contracts). A unit is labelled with a category if
+Each contract is split into sentence-like units (28,984 in the test contracts). A unit is labelled with a category if
 it overlaps an annotated span.
 
 ## Scorers
