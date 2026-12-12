@@ -1,5 +1,7 @@
 # Legal Intake Case Summary: Clause Triage
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25128654.svg)](https://doi.org/10.5281/zenodo.25128654)
+
 **When a contract arrives for review, which clauses must a lawyer read, and can a cheap ranker find them so the lawyer
 reads a fraction of the document without missing them?**
 
