@@ -41,6 +41,8 @@ it overlaps an annotated span.
 | describe | 0.811 | 0.390 | 0.176 / 7.4% | 0.407 / 17.2% | 0.509 / 24.3% | 0.639 / 35.6% |
 | supervised | 0.927 | 0.855 | 0.777 / 9.0% | 0.903 / 21.1% | 0.937 / 29.9% | 0.961 / 44.8% |
 
+![Scorer comparison](figures/scorers.png)
+
 Supervised minus describe, recall at k = 3: **+0.460 [+0.412, +0.511]**. Per category: `results/summary.md`.
 
 **What the numbers say**
