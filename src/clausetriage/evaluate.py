@@ -3,6 +3,7 @@
 - Hit@k: among contracts that contain the clause, share where a lawyer-annotated sentence is in the top k.
 - Reading budget: share of all sentences a reviewer reads when shown the top k per category (union).
 """
+
 from __future__ import annotations
 
 from typing import Dict, List
@@ -20,12 +21,17 @@ def per_category(scores: List[Dict[str, np.ndarray]], contracts: List[Dict], cat
             if s is None:
                 continue
             gold = set(ct["labels"].get(c, []))
-            pres.append(float(bool(gold))); top.append(float(s.max()))
+            pres.append(float(bool(gold)))
+            top.append(float(s.max()))
             if gold:
                 hits.append(float(bool(set(np.argsort(-s)[:k]) & gold)))
         auc = roc_auc_score(pres, top) if 0 < sum(pres) < len(pres) else float("nan")
-        rows[c] = {"n_with": int(sum(pres)), "auroc": auc, f"hit@{k}": float(np.mean(hits)) if hits else float("nan"),
-                   "hits": hits}
+        rows[c] = {
+            "n_with": int(sum(pres)),
+            "auroc": auc,
+            f"hit@{k}": float(np.mean(hits)) if hits else float("nan"),
+            "hits": hits,
+        }
     return rows
 
 
@@ -35,7 +41,8 @@ def reading_budget(scores, contracts, k: int) -> float:
         idx = set()
         for s in sc.values():
             idx |= set(np.argsort(-s)[:k].tolist())
-        read += len(idx); tot += len(ct["sentences"])
+        read += len(idx)
+        tot += len(ct["sentences"])
     return read / tot
 
 
@@ -51,7 +58,8 @@ def recall_at_budget(scores, contracts, cats, k: int) -> float:
 
 
 def paired_boot(a: List[float], b: List[float], n: int = 2000, seed: int = 0):
-    a, b = np.asarray(a, float), np.asarray(b, float); r = np.random.default_rng(seed)
+    a, b = np.asarray(a, float), np.asarray(b, float)
+    r = np.random.default_rng(seed)
     idx = r.integers(0, len(a), (n, len(a)))
     d = (b[idx] - a[idx]).mean(1)
-    return float((b - a).mean()), [float(np.quantile(d, .025)), float(np.quantile(d, .975))]
+    return float((b - a).mean()), [float(np.quantile(d, 0.025)), float(np.quantile(d, 0.975))]

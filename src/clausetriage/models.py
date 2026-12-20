@@ -2,6 +2,7 @@
 - describe: zero-shot. TF-IDF cosine between each sentence and the category name plus its official description.
 - supervised: TF-IDF (word 1-2 grams) + logistic regression per category, trained on the train contracts.
 """
+
 from __future__ import annotations
 
 from typing import Dict, List
@@ -36,7 +37,9 @@ class Supervised:
         for c, y in labels.items():
             if y.sum() == 0:
                 continue
-            self.m[c] = LogisticRegression(C=self.C, class_weight="balanced", max_iter=2000, solver="liblinear").fit(X, y)
+            self.m[c] = LogisticRegression(C=self.C, class_weight="balanced", max_iter=2000, solver="liblinear").fit(
+                X, y
+            )
         return self
 
     def score(self, sents: List[str]) -> Dict[str, np.ndarray]:

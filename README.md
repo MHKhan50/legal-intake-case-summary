@@ -1,5 +1,7 @@
 # Legal Intake Case Summary: Clause Triage
 
+[![CI](https://github.com/MHKhan50/legal-intake-case-summary/actions/workflows/ci.yml/badge.svg)](https://github.com/MHKhan50/legal-intake-case-summary/actions/workflows/ci.yml)
+
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25128654.svg)](https://doi.org/10.5281/zenodo.25128654)
 
 **When a contract arrives for review, which clauses must a lawyer read, and can a cheap ranker find them so the lawyer
@@ -75,6 +77,16 @@ Outputs: `results/summary.md` and `results/summary.json`.
 
 ## Licence and citation
 Code: MIT. See `CITATION.cff`. CUAD keeps its own licence (CC BY 4.0).
+
+## Development
+
+```bash
+make install   # dependencies
+make test      # unit tests
+make lint      # ruff lint and format check
+```
+
+Every push runs lint and tests on Python 3.10 and 3.12 (GitHub Actions).
 
 ## Authors
 

@@ -1,5 +1,6 @@
 """CUAD v1 (Hendrycks et al., 2021; CC BY 4.0): 510 commercial contracts, 41 clause categories, lawyer-annotated spans.
 Downloaded from the authors' GitHub repository into data/ on first use; never committed."""
+
 from __future__ import annotations
 
 import json
@@ -16,7 +17,8 @@ SKIP = {"Document Name", "Parties", "Agreement Date", "Effective Date"}
 
 
 def fetch(root: str = "data") -> Path:
-    root_p = Path(root); out = root_p / "CUADv1.json"
+    root_p = Path(root)
+    out = root_p / "CUADv1.json"
     if out.exists():
         return root_p
     root_p.mkdir(parents=True, exist_ok=True)
@@ -24,7 +26,8 @@ def fetch(root: str = "data") -> Path:
     if not src.exists():
         subprocess.run(["git", "clone", "-q", "--depth", "1", REPO, str(src)], check=True)
     with zipfile.ZipFile(src / "data.zip") as z:
-        z.extract("CUADv1.json", root_p); z.extract("test.json", root_p)
+        z.extract("CUADv1.json", root_p)
+        z.extract("test.json", root_p)
     return root_p
 
 
@@ -38,7 +41,8 @@ def sentences(text: str) -> List[Dict]:
         end = m.start() if m else len(text)
         s, e = pos, end
         while e - s > 600:
-            out.append((s, s + 600)); s += 600
+            out.append((s, s + 600))
+            s += 600
         if text[s:e].strip():
             out.append((s, e))
         pos = m.end() if m else len(text)
@@ -68,13 +72,20 @@ def load(root: str = "data") -> Dict:
                 s0, s1 = a["answer_start"], a["answer_start"] + len(a["text"])
                 hit |= {i for i, s in enumerate(sents) if s["start"] < s1 and s["end"] > s0}
             labels[c] = sorted(hit)
-        contracts.append({"title": d["title"], "split": "test" if d["title"] in test_titles else "train",
-                          "sentences": [s["text"] for s in sents], "labels": labels})
+        contracts.append(
+            {
+                "title": d["title"],
+                "split": "test" if d["title"] in test_titles else "train",
+                "sentences": [s["text"] for s in sents],
+                "labels": labels,
+            }
+        )
     return {"contracts": contracts, "categories": sorted(cats)}
 
 
 def descriptions(root: str = "data") -> Dict[str, str]:
     import csv
+
     path = Path(root) / "cuad_repo" / "category_descriptions.csv"
     out = {}
     with open(path, encoding="utf-8-sig") as f:
