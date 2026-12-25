@@ -1,4 +1,5 @@
 {
+ "version": "0.2.0",
  "n_train": 408,
  "n_test": 102,
  "n_categories": 37,
@@ -421,13 +422,549 @@
      "hit@3": 0.6
     }
    }
+  },
+  "word_char": {
+   "macro_auroc": 0.9325106846601465,
+   "macro_hit@3": 0.8979440675981376,
+   "by_k": {
+    "1": {
+     "recall": 0.8084378563283923,
+     "reading": 0.08953215567209495
+    },
+    "3": {
+     "recall": 0.9224629418472063,
+     "reading": 0.21073695832183273
+    },
+    "5": {
+     "recall": 0.9464082098061574,
+     "reading": 0.296301407673199
+    },
+    "10": {
+     "recall": 0.9669327251995439,
+     "reading": 0.44024289263041677
+    }
+   },
+   "per_category": {
+    "Affiliate License-Licensee": {
+     "n_with": 12,
+     "auroc": 0.837037037037037,
+     "hit@3": 0.8333333333333334
+    },
+    "Affiliate License-Licensor": {
+     "n_with": 6,
+     "auroc": 0.9305555555555556,
+     "hit@3": 1.0
+    },
+    "Anti-Assignment": {
+     "n_with": 72,
+     "auroc": 0.9925925925925927,
+     "hit@3": 1.0
+    },
+    "Audit Rights": {
+     "n_with": 38,
+     "auroc": 0.974095394736842,
+     "hit@3": 1.0
+    },
+    "Cap On Liability": {
+     "n_with": 44,
+     "auroc": 0.9964733542319749,
+     "hit@3": 0.9772727272727273
+    },
+    "Change Of Control": {
+     "n_with": 26,
+     "auroc": 0.9144736842105263,
+     "hit@3": 0.9230769230769231
+    },
+    "Competitive Restriction Exception": {
+     "n_with": 16,
+     "auroc": 0.9316860465116279,
+     "hit@3": 0.75
+    },
+    "Covenant Not To Sue": {
+     "n_with": 24,
+     "auroc": 0.9818376068376069,
+     "hit@3": 1.0
+    },
+    "Exclusivity": {
+     "n_with": 33,
+     "auroc": 0.927536231884058,
+     "hit@3": 0.9090909090909091
+    },
+    "Expiration Date": {
+     "n_with": 78,
+     "auroc": 0.9887820512820513,
+     "hit@3": 1.0
+    },
+    "Governing Law": {
+     "n_with": 83,
+     "auroc": 0.9974635383639823,
+     "hit@3": 1.0
+    },
+    "Insurance": {
+     "n_with": 32,
+     "auroc": 0.9821428571428571,
+     "hit@3": 0.9375
+    },
+    "Ip Ownership Assignment": {
+     "n_with": 23,
+     "auroc": 0.9174463401210786,
+     "hit@3": 0.8695652173913043
+    },
+    "Irrevocable Or Perpetual License": {
+     "n_with": 13,
+     "auroc": 0.9369057908383751,
+     "hit@3": 0.9230769230769231
+    },
+    "Joint Ip Ownership": {
+     "n_with": 7,
+     "auroc": 0.9774436090225563,
+     "hit@3": 1.0
+    },
+    "License Grant": {
+     "n_with": 50,
+     "auroc": 0.9784615384615385,
+     "hit@3": 0.92
+    },
+    "Liquidated Damages": {
+     "n_with": 14,
+     "auroc": 0.9147727272727273,
+     "hit@3": 0.7142857142857143
+    },
+    "Minimum Commitment": {
+     "n_with": 32,
+     "auroc": 0.9517857142857142,
+     "hit@3": 0.875
+    },
+    "Most Favored Nation": {
+     "n_with": 3,
+     "auroc": 0.7575757575757576,
+     "hit@3": 0.6666666666666666
+    },
+    "No-Solicit Of Customers": {
+     "n_with": 7,
+     "auroc": 0.9203007518796993,
+     "hit@3": 0.8571428571428571
+    },
+    "No-Solicit Of Employees": {
+     "n_with": 10,
+     "auroc": 0.9945652173913043,
+     "hit@3": 1.0
+    },
+    "Non-Compete": {
+     "n_with": 23,
+     "auroc": 0.9356081452944415,
+     "hit@3": 0.9130434782608695
+    },
+    "Non-Disparagement": {
+     "n_with": 7,
+     "auroc": 0.8842105263157894,
+     "hit@3": 1.0
+    },
+    "Non-Transferable License": {
+     "n_with": 22,
+     "auroc": 0.9431818181818181,
+     "hit@3": 0.7727272727272727
+    },
+    "Notice Period To Terminate Renewal": {
+     "n_with": 16,
+     "auroc": 0.9789244186046511,
+     "hit@3": 0.9375
+    },
+    "Post-Termination Services": {
+     "n_with": 29,
+     "auroc": 0.8804912612187057,
+     "hit@3": 0.6551724137931034
+    },
+    "Price Restrictions": {
+     "n_with": 0,
+     "auroc": NaN,
+     "hit@3": NaN
+    },
+    "Renewal Term": {
+     "n_with": 26,
+     "auroc": 0.986842105263158,
+     "hit@3": 1.0
+    },
+    "Revenue/Profit Sharing": {
+     "n_with": 35,
+     "auroc": 0.911727078891258,
+     "hit@3": 0.8571428571428571
+    },
+    "Rofr/Rofo/Rofn": {
+     "n_with": 17,
+     "auroc": 0.9301038062283737,
+     "hit@3": 0.8235294117647058
+    },
+    "Source Code Escrow": {
+     "n_with": 1,
+     "auroc": 0.9900990099009901,
+     "hit@3": 1.0
+    },
+    "Termination For Convenience": {
+     "n_with": 29,
+     "auroc": 0.9319792158715163,
+     "hit@3": 1.0
+    },
+    "Third Party Beneficiary": {
+     "n_with": 6,
+     "auroc": 0.8402777777777778,
+     "hit@3": 1.0
+    },
+    "Uncapped Liability": {
+     "n_with": 13,
+     "auroc": 0.9628349178910977,
+     "hit@3": 0.8461538461538461
+    },
+    "Unlimited/All-You-Can-Eat-License": {
+     "n_with": 3,
+     "auroc": 0.734006734006734,
+     "hit@3": 1.0
+    },
+    "Volume Restriction": {
+     "n_with": 17,
+     "auroc": 0.8768166089965397,
+     "hit@3": 0.7647058823529411
+    },
+    "Warranty Duration": {
+     "n_with": 10,
+     "auroc": 0.9793478260869565,
+     "hit@3": 0.6
+    }
+   }
+  },
+  "context": {
+   "macro_auroc": 0.9343075704506754,
+   "macro_hit@3": 0.9045057328569983,
+   "by_k": {
+    "1": {
+     "recall": 0.8232611174458381,
+     "reading": 0.08694452111509798
+    },
+    "3": {
+     "recall": 0.928164196123147,
+     "reading": 0.20145597571073695
+    },
+    "5": {
+     "recall": 0.9566704675028507,
+     "reading": 0.2835012420645874
+    },
+    "10": {
+     "recall": 0.9783352337514253,
+     "reading": 0.4276497377863649
+    }
+   },
+   "per_category": {
+    "Affiliate License-Licensee": {
+     "n_with": 12,
+     "auroc": 0.8722222222222222,
+     "hit@3": 0.8333333333333334
+    },
+    "Affiliate License-Licensor": {
+     "n_with": 6,
+     "auroc": 0.890625,
+     "hit@3": 1.0
+    },
+    "Anti-Assignment": {
+     "n_with": 72,
+     "auroc": 0.9875,
+     "hit@3": 1.0
+    },
+    "Audit Rights": {
+     "n_with": 38,
+     "auroc": 0.9773848684210527,
+     "hit@3": 1.0
+    },
+    "Cap On Liability": {
+     "n_with": 44,
+     "auroc": 0.9886363636363636,
+     "hit@3": 1.0
+    },
+    "Change Of Control": {
+     "n_with": 26,
+     "auroc": 0.8952429149797572,
+     "hit@3": 0.8846153846153846
+    },
+    "Competitive Restriction Exception": {
+     "n_with": 16,
+     "auroc": 0.9462209302325582,
+     "hit@3": 0.75
+    },
+    "Covenant Not To Sue": {
+     "n_with": 24,
+     "auroc": 0.9823717948717949,
+     "hit@3": 0.9583333333333334
+    },
+    "Exclusivity": {
+     "n_with": 33,
+     "auroc": 0.9376372419850681,
+     "hit@3": 0.9393939393939394
+    },
+    "Expiration Date": {
+     "n_with": 78,
+     "auroc": 0.9775641025641026,
+     "hit@3": 0.9871794871794872
+    },
+    "Governing Law": {
+     "n_with": 83,
+     "auroc": 0.9968294229549778,
+     "hit@3": 1.0
+    },
+    "Insurance": {
+     "n_with": 32,
+     "auroc": 0.9933035714285714,
+     "hit@3": 0.90625
+    },
+    "Ip Ownership Assignment": {
+     "n_with": 23,
+     "auroc": 0.9201981287837093,
+     "hit@3": 0.9130434782608695
+    },
+    "Irrevocable Or Perpetual License": {
+     "n_with": 13,
+     "auroc": 0.9472774416594641,
+     "hit@3": 0.9230769230769231
+    },
+    "Joint Ip Ownership": {
+     "n_with": 7,
+     "auroc": 0.9759398496240601,
+     "hit@3": 1.0
+    },
+    "License Grant": {
+     "n_with": 50,
+     "auroc": 0.99,
+     "hit@3": 0.9
+    },
+    "Liquidated Damages": {
+     "n_with": 14,
+     "auroc": 0.9090909090909092,
+     "hit@3": 0.6428571428571429
+    },
+    "Minimum Commitment": {
+     "n_with": 32,
+     "auroc": 0.8999999999999999,
+     "hit@3": 0.78125
+    },
+    "Most Favored Nation": {
+     "n_with": 3,
+     "auroc": 0.7946127946127945,
+     "hit@3": 0.6666666666666666
+    },
+    "No-Solicit Of Customers": {
+     "n_with": 7,
+     "auroc": 0.9037593984962405,
+     "hit@3": 0.8571428571428571
+    },
+    "No-Solicit Of Employees": {
+     "n_with": 10,
+     "auroc": 0.9934782608695651,
+     "hit@3": 1.0
+    },
+    "Non-Compete": {
+     "n_with": 23,
+     "auroc": 0.9526692350027519,
+     "hit@3": 0.9565217391304348
+    },
+    "Non-Disparagement": {
+     "n_with": 7,
+     "auroc": 0.8706766917293233,
+     "hit@3": 0.8571428571428571
+    },
+    "Non-Transferable License": {
+     "n_with": 22,
+     "auroc": 0.9505681818181818,
+     "hit@3": 0.7727272727272727
+    },
+    "Notice Period To Terminate Renewal": {
+     "n_with": 16,
+     "auroc": 0.9549418604651163,
+     "hit@3": 0.9375
+    },
+    "Post-Termination Services": {
+     "n_with": 29,
+     "auroc": 0.865375531412376,
+     "hit@3": 0.7931034482758621
+    },
+    "Price Restrictions": {
+     "n_with": 0,
+     "auroc": NaN,
+     "hit@3": NaN
+    },
+    "Renewal Term": {
+     "n_with": 26,
+     "auroc": 0.9903846153846154,
+     "hit@3": 1.0
+    },
+    "Revenue/Profit Sharing": {
+     "n_with": 35,
+     "auroc": 0.9134328358208955,
+     "hit@3": 0.9142857142857143
+    },
+    "Rofr/Rofo/Rofn": {
+     "n_with": 17,
+     "auroc": 0.9411764705882353,
+     "hit@3": 1.0
+    },
+    "Source Code Escrow": {
+     "n_with": 1,
+     "auroc": 1.0,
+     "hit@3": 1.0
+    },
+    "Termination For Convenience": {
+     "n_with": 29,
+     "auroc": 0.9083608880491262,
+     "hit@3": 1.0
+    },
+    "Third Party Beneficiary": {
+     "n_with": 6,
+     "auroc": 0.8072916666666666,
+     "hit@3": 1.0
+    },
+    "Uncapped Liability": {
+     "n_with": 13,
+     "auroc": 0.9783923941227312,
+     "hit@3": 0.9230769230769231
+    },
+    "Unlimited/All-You-Can-Eat-License": {
+     "n_with": 3,
+     "auroc": 0.8249158249158249,
+     "hit@3": 1.0
+    },
+    "Volume Restriction": {
+     "n_with": 17,
+     "auroc": 0.9100346020761245,
+     "hit@3": 0.7647058823529411
+    },
+    "Warranty Duration": {
+     "n_with": 10,
+     "auroc": 0.9869565217391305,
+     "hit@3": 0.7
+    }
+   }
   }
  },
- "supervised_minus_describe_recall@3": [
-  0.460053471963489,
-  [
-   0.4118818396908379,
-   0.5113282687019954
+ "paired_recall@3": {
+  "describe_minus_supervised": [
+   -0.460053471963489,
+   [
+    -0.5113282687019954,
+    -0.4118818396908379
+   ]
+  ],
+  "word_char_minus_supervised": [
+   0.010138678525775303,
+   [
+    -0.018747169944750584,
+    0.032615258845097556
+   ]
+  ],
+  "context_minus_supervised": [
+   0.028980905593808816,
+   [
+    0.012328157010881972,
+    0.04697973892265063
+   ]
   ]
- ]
+ },
+ "learning_curve": {
+  "25": {
+   "runs": [
+    {
+     "recall@3": 0.7929061784897025,
+     "macro_hit@3": 0.7128042455365812,
+     "categories_trained": 35
+    },
+    {
+     "recall@3": 0.7747957992998833,
+     "macro_hit@3": 0.6524014484907763,
+     "categories_trained": 33
+    },
+    {
+     "recall@3": 0.7879490150637312,
+     "macro_hit@3": 0.69617424142842,
+     "categories_trained": 35
+    }
+   ],
+   "mean_recall@3": 0.7852169976177722,
+   "min_recall@3": 0.7747957992998833,
+   "max_recall@3": 0.7929061784897025
+  },
+  "50": {
+   "runs": [
+    {
+     "recall@3": 0.8597491448118586,
+     "macro_hit@3": 0.7998685565018919,
+     "categories_trained": 37
+    },
+    {
+     "recall@3": 0.8529076396807298,
+     "macro_hit@3": 0.7646768082828453,
+     "categories_trained": 37
+    },
+    {
+     "recall@3": 0.8346636259977195,
+     "macro_hit@3": 0.7619247957130164,
+     "categories_trained": 37
+    }
+   ],
+   "mean_recall@3": 0.8491068034967694,
+   "min_recall@3": 0.8346636259977195,
+   "max_recall@3": 0.8597491448118586
+  },
+  "100": {
+   "runs": [
+    {
+     "recall@3": 0.8836944127708096,
+     "macro_hit@3": 0.8506813759466421,
+     "categories_trained": 37
+    },
+    {
+     "recall@3": 0.8802736602052451,
+     "macro_hit@3": 0.8273391910220956,
+     "categories_trained": 37
+    },
+    {
+     "recall@3": 0.8893956670467503,
+     "macro_hit@3": 0.841650415869598,
+     "categories_trained": 37
+    }
+   ],
+   "mean_recall@3": 0.8844545800076017,
+   "min_recall@3": 0.8802736602052451,
+   "max_recall@3": 0.8893956670467503
+  },
+  "200": {
+   "runs": [
+    {
+     "recall@3": 0.9099201824401368,
+     "macro_hit@3": 0.8803859533188344,
+     "categories_trained": 37
+    },
+    {
+     "recall@3": 0.9053591790193842,
+     "macro_hit@3": 0.875911330028238,
+     "categories_trained": 37
+    },
+    {
+     "recall@3": 0.9087799315849487,
+     "macro_hit@3": 0.8712462029389905,
+     "categories_trained": 37
+    }
+   ],
+   "mean_recall@3": 0.9080197643481567,
+   "min_recall@3": 0.9053591790193842,
+   "max_recall@3": 0.9099201824401368
+  },
+  "408": {
+   "runs": [
+    {
+     "recall@3": 0.928164196123147,
+     "macro_hit@3": 0.9045057328569983,
+     "categories_trained": 37
+    }
+   ],
+   "mean_recall@3": 0.928164196123147,
+   "min_recall@3": 0.928164196123147,
+   "max_recall@3": 0.928164196123147
+  }
+ }
 }

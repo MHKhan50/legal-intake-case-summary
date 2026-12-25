@@ -1,81 +1,176 @@
-# Legal Intake Case Summary: Clause Triage
+# Clause Triage for Contract Intake on CUAD
 
 [![CI](https://github.com/MHKhan50/legal-intake-case-summary/actions/workflows/ci.yml/badge.svg)](https://github.com/MHKhan50/legal-intake-case-summary/actions/workflows/ci.yml)
-
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25128654.svg)](https://doi.org/10.5281/zenodo.25128654)
 
-**When a contract arrives for review, which clauses must a lawyer read, and can a cheap ranker find them so the lawyer
-reads a fraction of the document without missing them?**
+**When a contract arrives for review, which clauses must a lawyer read? Can a cheap ranker find them, so that the
+lawyer reads a fraction of the document without missing them? And how many annotated contracts does a team need
+before the ranker is worth using?**
 
-Version `0.1.0` · Python 3.9+ · numpy, scikit-learn · CPU only, about 3 minutes
+Version `0.2.0` · Python 3.10+ · numpy, scipy, scikit-learn, matplotlib · CPU, about 40 minutes for the full run
 
-Contract intake is a triage step: before any summary is written, someone has to find the clauses that change the risk
-of the deal (liability caps, non-competes, change of control, termination rights). This project measures how well two
+Contract intake is a triage step. Before any summary is written, someone has to find the clauses that change the risk
+of the deal: liability caps, non-competes, change of control, termination rights. This project measures how well
 cheap scorers do that on real, lawyer-annotated contracts, and what it costs in reading.
 
-## Data
-**CUAD v1** (Hendrycks, Burns, Chen and Ball, 2021, NeurIPS Datasets and Benchmarks; CC BY 4.0): 510 commercial
-contracts from SEC filings, with spans annotated by lawyers for 41 categories. The four metadata fields (document name,
-parties, agreement date, effective date) are left out, which leaves **37 clause categories**. Split: the official CUAD
-test set (102 contracts); the other 408 are for training. The data is downloaded from the authors' GitHub repository
-into `data/` and is not committed.
+## Key findings
 
-Each contract is split into sentence-like units (28,984 in the test contracts). A unit is labelled with a category if
-it overlaps an annotated span.
+1. **Reading a fifth of a contract catches 93% of its key clauses.** The best ranker adds the neighbouring sentences to
+   each sentence's features. With three sentences per category it catches 92.8% of annotated clauses while the
+   lawyer reads 20.1% of the contract. With five per category it catches 95.7% at 28.4%.
+2. **Context beats spelling.** Adding the neighbouring sentences gives a significant gain over the plain word model:
+   +2.9 points of recall at k = 3 (95% interval +1.2 to +4.7). Adding character n-grams does not give a clear gain
+   (+1.0, interval −1.9 to +3.3). CUAD clauses often run across several sentence units, and the context feature sees
+   that.
+3. **A team needs about 100 annotated contracts.**
+   - 25 contracts already give 78.5% recall at k = 3, almost double the zero-shot scorer (40.7%).
+   - 100 contracts give 88.4%.
+   - Going from 100 to 408 contracts adds only 4.4 more points.
+4. **Describing a clause is not enough.** A zero-shot scorer that matches sentences to CUAD's own category
+   descriptions knows roughly whether a clause is present (AUROC 0.81) but rarely points at it (hit@3 0.39). Contract
+   wording does not use the words of the descriptions.
+5. **The remaining misses are the hard clauses, not the rare ones.** Liquidated damages (hit@3 0.64) and warranty
+   duration (0.70) are missed most, because their wording overlaps ordinary payment and term clauses. Context helps
+   liquidated damages most, raising its hit@3 from 0.36 to 0.64.
+
+## Data
+
+**CUAD v1** (Hendrycks, Burns, Chen and Ball, 2021, NeurIPS Datasets and Benchmarks; CC BY 4.0) holds 510 commercial
+contracts from SEC filings, with spans annotated by lawyers for 41 categories.
+- The four metadata fields (document name, parties, agreement date, effective date) are left out, which leaves
+  **37 clause categories**.
+- The split is the official CUAD test set (102 contracts); the other 408 are for training.
+- The data is downloaded from the authors' GitHub repository into `data/` and is not committed.
+
+Each contract is split into sentence-like units, which gives 28,984 units in the test contracts. A unit is labelled
+with a category if it overlaps an annotated span.
 
 ## Scorers
-- **describe** (zero-shot): TF-IDF cosine between each sentence and the category's name plus its official CUAD
-  description. No labels used.
-- **supervised**: TF-IDF (1-2 word grams) and a logistic regression per category, trained on the 408 train contracts.
+
+| Scorer | What it uses |
+|---|---|
+| describe | zero-shot: TF-IDF cosine between each sentence and the category name plus its official CUAD description |
+| supervised | TF-IDF word 1–2 grams and one logistic regression per category |
+| word_char | as supervised, with character 3–5 grams added (spelling variants, defined terms) |
+| context | as supervised, plus the mean vector of the sentence before and after (never across contracts) |
+
+All supervised scorers use the same regularisation (C = 4, balanced class weights), fixed before testing.
 
 ## Metrics
-- **Presence AUROC:** does the contract contain the clause at all? The contract's score is its highest sentence score.
+
+- **Presence AUROC:** does the contract contain the clause at all? The contract's score is its highest sentence
+  score.
 - **Hit@k:** among contracts that contain the clause, how often an annotated sentence is in the top k.
-- **Recall and reading budget:** a reviewer reads the top k sentences for every category. Recall is the share of all
-  clauses present that are caught; reading is the share of the contract's sentences that this adds up to.
-- Interval: bootstrap over test contracts (paired).
+- **Recall and reading budget:** a reviewer reads the top k sentences for every category.
+  - Recall is the share of all clauses present that are caught.
+  - Reading is the share of the contract's sentences that this adds up to.
+- **Intervals:** paired bootstrap over test contracts (2,000 resamples).
+- **Learning curve:** the context scorer trained on random subsets of 25, 50, 100 and 200 training contracts
+  (3 samples each) and on all 408.
 
 ## Results
+
 102 test contracts, 37 categories.
 
 | Scorer | Presence AUROC (macro) | Hit@3 (macro) | k=1: recall / read | k=3: recall / read | k=5: recall / read | k=10: recall / read |
 |---|---|---|---|---|---|---|
 | describe | 0.811 | 0.390 | 0.176 / 7.4% | 0.407 / 17.2% | 0.509 / 24.3% | 0.639 / 35.6% |
 | supervised | 0.927 | 0.855 | 0.777 / 9.0% | 0.903 / 21.1% | 0.937 / 29.9% | 0.961 / 44.8% |
+| word_char | 0.933 | 0.898 | 0.808 / 9.0% | 0.922 / 21.1% | 0.946 / 29.6% | 0.967 / 44.0% |
+| **context** | **0.934** | **0.905** | **0.823 / 8.7%** | **0.928 / 20.1%** | **0.957 / 28.4%** | **0.978 / 42.8%** |
 
-![Scorer comparison](figures/scorers.png)
+![Recall against reading budget](figures/recall_vs_reading.png)
 
-Supervised minus describe, recall at k = 3: **+0.460 [+0.412, +0.511]**. Per category: `results/summary.md`.
+**Paired difference from the supervised scorer, recall at k = 3**
 
-**What the numbers say**
-1. **A reviewer can read about a fifth of a contract and catch 90% of the clauses.** With the supervised ranker and
-   three sentences per category, 21% of the sentences hold 90.3% of the annotated clauses; five per category reach
-   93.7% at 30%.
-2. **Describing a clause is not enough.** The zero-shot scorer knows roughly whether a clause is present (AUROC 0.81)
-   but rarely points at it: hit@3 is 0.39. Contract wording does not use the words of the category description
-   ("Covenant Not To Sue" 0.08, "Volume Restriction" 0.00, "Exclusivity" 0.06).
-3. **The remaining misses are the hard clauses, not the rare ones.** Liquidated damages (0.36), warranty duration
-   (0.60) and post-termination services (0.69) are missed most, because their wording overlaps ordinary payment and
-   term clauses. Common, formulaic clauses (governing law, anti-assignment, renewal term) are at or near 1.00.
-4. **Ten percent of clauses still need the whole document.** At k = 3 about one clause in ten is missed, so a ranker can
-   order the reading; it cannot replace it. The trade-off is explicit in the table.
+| Scorer | Difference | 95% interval |
+|---|---|---|
+| describe | −0.460 | −0.511 to −0.412 |
+| word_char | +0.010 | −0.019 to +0.033 |
+| context | **+0.029** | **+0.012 to +0.047** |
 
-**Limits.** One split (the official test set); categories with fewer than 10 test contracts are noisy (Source Code
-Escrow has one, Price Restrictions none); sentence splitting is rule-based, so a long clause can span units; scores are
-from bag-of-words models, a baseline that a fine-tuned encoder or a local LLM would be compared against.
+### How many annotated contracts are needed
+
+| Training contracts | Recall at k = 3 (mean of 3 samples) | Range |
+|---|---|---|
+| 25 | 0.785 | 0.775 – 0.793 |
+| 50 | 0.849 | 0.835 – 0.860 |
+| 100 | 0.884 | 0.880 – 0.889 |
+| 200 | 0.908 | 0.905 – 0.910 |
+| 408 (all) | 0.928 | — |
+
+![Learning curve](figures/learning_curve.png)
+
+### Per category
+
+![Hit@3 per category](figures/per_category.png)
+
+Categories with at least five test contracts are shown. The full table, including the rare categories, is in
+`results/summary.md`.
+
+## What this means for a legal team
+
+- **Use the ranker to order the reading, not to replace it.** At k = 3 about one clause in fourteen is still missed,
+  mostly in the hard categories above. A reviewer who reads the top 20% first and then skims the rest gets the
+  benefit without the risk.
+- **Start small.** About 100 annotated contracts get most of the gain, so a firm can build its own ranker from a few
+  weeks of normal review work.
+- **Do not rely on clause descriptions alone.** Zero-shot matching on descriptions is a poor substitute for even 25
+  labelled contracts.
+
+## Limits
+
+- One split (the official test set). Categories with fewer than 10 test contracts are noisy: Source Code Escrow has
+  one, Price Restrictions none.
+- Sentence splitting is rule-based, so a long clause can span units. The context feature partly makes up for this.
+- These are bag-of-words baselines. Dense sentence encoders are the natural next comparison. They can be run on a GPU
+  with `notebooks/clausetriage_encoder_gpu.ipynb`, which uses the same metrics and the same split.
 
 ## Run
+
 ```bash
-bash scripts/run.sh
+pip install -e ".[dev]"
+pytest -q
+clausetriage --data data --out results --figures figures     # full run, about 40 minutes on CPU
+clausetriage --curve-sizes 25,100 --curve-seeds 1            # a quicker run
+python -m clausetriage.encoder --data data                   # dense encoders (GPU recommended)
 ```
-Outputs: `results/summary.md` and `results/summary.json`.
+
+Outputs:
+- `results/summary.json` and `results/summary.md`: all metrics, per category, and the learning curve
+- `figures/`: the three figures above
+
+## Project layout
+
+```
+src/clausetriage/
+  data.py       CUAD download, sentence splitting with offsets, span-to-sentence labels
+  models.py     describe, supervised, word_char and context scorers
+  evaluate.py   presence AUROC, hit@k, recall at a reading budget, paired bootstrap
+  run.py        the `clausetriage` command: scorers, learning curve, tables
+  report.py     figures
+  encoder.py    dense sentence-encoder scorer for GPU runs
+tests/          9 tests: sentence offsets, metrics, context features stay inside each contract, each scorer
+```
+
+## Changelog
+
+- **0.2.0:**
+  - added the word_char and context scorers, with a significance test against the plain word model
+  - added the learning curve
+  - added recall-against-reading and per-category figures
+  - added the `clausetriage` command and a GPU notebook for dense encoders
+  - fits run in parallel across categories
+- **0.1.0:** describe and supervised scorers.
 
 ## Related work
-- Hendrycks, Burns, Chen and Ball (2021). CUAD: an expert-annotated NLP dataset for legal contract review. NeurIPS
-  Datasets and Benchmarks.
-- Chalkidis et al. (2022). LexGLUE: a benchmark dataset for legal language understanding in English. ACL.
+
+- Hendrycks, D., Burns, C., Chen, A. and Ball, S. (2021). CUAD: an expert-annotated NLP dataset for legal contract
+  review. NeurIPS Datasets and Benchmarks.
+- Chalkidis, I. et al. (2022). LexGLUE: a benchmark dataset for legal language understanding in English. ACL.
 
 ## Licence and citation
+
 Code: MIT. See `CITATION.cff`. CUAD keeps its own licence (CC BY 4.0).
 
 ## Development
@@ -86,7 +181,7 @@ make test      # unit tests
 make lint      # ruff lint and format check
 ```
 
-Every push runs lint and tests on Python 3.10 and 3.12 (GitHub Actions).
+Every push runs lint and tests on GitHub Actions.
 
 ## Authors
 
