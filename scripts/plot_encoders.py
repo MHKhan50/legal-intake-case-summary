@@ -1,4 +1,5 @@
 """Recall against reading budget: the sparse context scorer and plain word model against two frozen dense encoders."""
+
 import json
 from pathlib import Path
 
@@ -19,7 +20,15 @@ series = [
 fig, ax = plt.subplots(figsize=(7, 4.3))
 for label, by_k, c in series:
     ks = sorted(by_k, key=int)
-    ax.plot([100 * by_k[k]["reading"] for k in ks], [100 * by_k[k]["recall"] for k in ks], "-o", color=c, lw=2, ms=5, label=label)
+    ax.plot(
+        [100 * by_k[k]["reading"] for k in ks],
+        [100 * by_k[k]["recall"] for k in ks],
+        "-o",
+        color=c,
+        lw=2,
+        ms=5,
+        label=label,
+    )
 ax.set_xlabel("Share of the contract read (%)")
 ax.set_ylabel("Annotated clauses found (%)")
 ax.set_ylim(65, 100)
