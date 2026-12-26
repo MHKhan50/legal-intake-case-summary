@@ -32,6 +32,12 @@ cheap scorers do that on real, lawyer-annotated contracts, and what it costs in 
 5. **The remaining misses are the hard clauses, not the rare ones.** Liquidated damages (hit@3 0.64) and warranty
    duration (0.70) are missed most, because their wording overlaps ordinary payment and term clauses. Context helps
    liquidated damages most, raising its hit@3 from 0.36 to 0.64.
+6. **Frozen dense encoders do not beat the sparse context scorer.** With the same neighbour feature and the same
+   classifier, embeddings from Legal-BERT and BGE-base reach 87.5% and 86.9% recall at k = 3, against 92.8% for the
+   TF-IDF context scorer (paired difference −3.7 points, 95% interval −5.4 to −2.2, and −5.6, −8.5 to −3.2). The
+   legal-domain model is slightly ahead of the general one. They are close to the sparse models on presence AUROC
+   (0.924 and 0.917 against 0.934), so they know a clause is there but point at it less precisely. Fine-tuning the
+   encoder, not tried here, is the next step.
 
 ## Data
 
@@ -78,8 +84,16 @@ All supervised scorers use the same regularisation (C = 4, balanced class weight
 | supervised | 0.927 | 0.855 | 0.777 / 9.0% | 0.903 / 21.1% | 0.937 / 29.9% | 0.961 / 44.8% |
 | word_char | 0.933 | 0.898 | 0.808 / 9.0% | 0.922 / 21.1% | 0.946 / 29.6% | 0.967 / 44.0% |
 | **context** | **0.934** | **0.905** | **0.823 / 8.7%** | **0.928 / 20.1%** | **0.957 / 28.4%** | **0.978 / 42.8%** |
+| Legal-BERT, frozen | 0.924 | 0.841 | 0.748 / 8.3% | 0.875 / 18.7% | 0.927 / 26.2% | 0.959 / 39.7% |
+| BGE-base, frozen | 0.917 | 0.845 | 0.718 / 8.9% | 0.869 / 20.6% | 0.911 / 29.3% | 0.952 / 43.9% |
+
+The two dense encoders (`nlpaueb/legal-bert-base-uncased` and `BAAI/bge-base-en-v1.5`) were run on a Kaggle T4 GPU
+(`notebooks/clausetriage_encoder_gpu.ipynb`, 42 minutes); their embeddings are frozen and only the per-category
+logistic regressions are trained. Results: `results/encoder_summary.json`.
 
 ![Recall against reading budget](figures/recall_vs_reading.png)
+
+![Dense encoders against the sparse scorers](figures/encoders_vs_sparse.png)
 
 **Paired difference from the supervised scorer, recall at k = 3**
 
@@ -88,6 +102,13 @@ All supervised scorers use the same regularisation (C = 4, balanced class weight
 | describe | −0.460 | −0.511 to −0.412 |
 | word_char | +0.010 | −0.019 to +0.033 |
 | context | **+0.029** | **+0.012 to +0.047** |
+
+**Paired difference from the context scorer, recall at k = 3**
+
+| Scorer | Difference | 95% interval |
+|---|---|---|
+| Legal-BERT, frozen | −0.037 | −0.054 to −0.022 |
+| BGE-base, frozen | −0.056 | −0.085 to −0.032 |
 
 ### How many annotated contracts are needed
 
@@ -123,8 +144,8 @@ Categories with at least five test contracts are shown. The full table, includin
 - One split (the official test set). Categories with fewer than 10 test contracts are noisy: Source Code Escrow has
   one, Price Restrictions none.
 - Sentence splitting is rule-based, so a long clause can span units. The context feature partly makes up for this.
-- These are bag-of-words baselines. Dense sentence encoders are the natural next comparison. They can be run on a GPU
-  with `notebooks/clausetriage_encoder_gpu.ipynb`, which uses the same metrics and the same split.
+- The dense encoders are used frozen, with mean-pooled embeddings and a linear classifier. Fine-tuned encoders may
+  well beat the sparse scorers; this repository does not test that.
 
 ## Run
 
@@ -160,6 +181,7 @@ tests/          9 tests: sentence offsets, metrics, context features stay inside
   - added the learning curve
   - added recall-against-reading and per-category figures
   - added the `clausetriage` command and a GPU notebook for dense encoders
+  - dense-encoder results (Legal-BERT and BGE-base, frozen) with a paired comparison against the context scorer
   - fits run in parallel across categories
 - **0.1.0:** describe and supervised scorers.
 
