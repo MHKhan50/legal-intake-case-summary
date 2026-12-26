@@ -3,8 +3,9 @@ import json
 from pathlib import Path
 
 import matplotlib
+
 matplotlib.use("Agg")
-import matplotlib.pyplot as plt
+import matplotlib.pyplot as plt  # noqa: E402
 
 root = Path(__file__).resolve().parent.parent
 sparse = json.loads((root / "results" / "summary.json").read_text())["models"]
@@ -23,7 +24,8 @@ ax.set_xlabel("Share of the contract read (%)")
 ax.set_ylabel("Annotated clauses found (%)")
 ax.set_ylim(65, 100)
 ax.legend(frameon=False, fontsize=9, loc="lower right")
-ax.grid(color="#ddd", lw=0.6); ax.set_axisbelow(True)
+ax.grid(color="#ddd", lw=0.6)
+ax.set_axisbelow(True)
 for s in ("top", "right"):
     ax.spines[s].set_visible(False)
 plt.tight_layout()
