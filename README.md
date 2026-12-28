@@ -39,6 +39,23 @@ cheap scorers do that on real, lawyer-annotated contracts, and what it costs in 
    (0.924 and 0.917 against 0.934), so they know a clause is there but point at it less precisely. Fine-tuning the
    encoder, not tried here, is the next step.
 
+
+## Use it: a reading list for one contract
+
+```bash
+python -m clausetriage.review train --out clause-model.joblib     # once: fits on all 510 CUAD contracts
+python -m clausetriage.review contract.txt --model clause-model.joblib --out reading-list.md
+```
+
+Uses the study's best scorer (finding 1: word TF-IDF plus neighbouring sentences). For each of the 40 CUAD clause
+types it marks the top three sentences, with character offsets into the contract, and says what share of the text
+it asks the lawyer to read. A type is listed as found only when its best sentence is above the classifier's 50%
+point; every other type goes under "Not found by the model: confirm by reading", because the study shows misses
+(finding 5) and a triage tool must never assert that a clause is absent. Triage aid only, not legal advice.
+
+Limits: trained on CUAD (US commercial contracts in English); contracts from other jurisdictions or in Urdu need
+their own annotated set, about 100 contracts by finding 3.
+
 ## Data
 
 **CUAD v1** (Hendrycks, Burns, Chen and Ball, 2021, NeurIPS Datasets and Benchmarks; CC BY 4.0) holds 510 commercial
