@@ -13,6 +13,26 @@ Contract intake is a triage step. Before any summary is written, someone has to 
 of the deal: liability caps, non-competes, change of control, termination rights. This project measures how well
 cheap scorers do that on real, lawyer-annotated contracts, and what it costs in reading.
 
+## Dates, money, versions and a register
+
+Rule-based tools that need no model, next to the reading list and the playbook review.
+
+```bash
+python -m clausetriage.tools_cli check contract.pdf --old contract_v1.docx --findings findings.json --lang ur
+python -m clausetriage.tools_cli register contracts/ --notice-days 90     # register CSV and renewal reminders (.ics)
+```
+
+| Part | What it does |
+|---|---|
+| Input | text, Word or PDF contracts (scanned PDFs through OCR when tesseract is installed) |
+| Dates | every date and period with its sentence and its role: start, end, renewal, notice or payment |
+| Money | caps, fees, penalties and deposits, with millions and thousands read |
+| Versions | sentences added, removed or changed since an earlier version |
+| Risk and wording | a score per playbook finding and a total out of 100; wording ideas for a lawyer where a position is missed |
+| Register | one row per contract in a folder (parties, governing law, start, end, automatic renewal, largest amount) and calendar reminders early enough to give notice |
+| For the client | a short summary in English or Urdu for the lawyer to check before sending |
+| Log | a hash-chained record of who checked which contract |
+
 ## Easy start (no terminal needed)
 
 1. Download this repository (green **Code** button → **Download ZIP**) and unzip it, or clone it.
