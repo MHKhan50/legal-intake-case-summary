@@ -10,15 +10,18 @@ def test_periods_and_law():
     assert pb.law("construed under the laws of England and Wales.") == "England and Wales"
 
 
-UNITS = [{"text": "This Agreement is governed by the laws of the State of Delaware.", "start": 0, "end": 63},
-         {"text": "Distributor shall not compete for a period of two (2) years after termination.", "start": 64,
-          "end": 142},
-         {"text": "Either party may stop renewal on thirty (30) days written notice.", "start": 143, "end": 208},
-         {"text": "Liability shall not exceed the fees paid.", "start": 209, "end": 250}]
-FOUND = [{"type": "Governing Law", "sentences": [0], "score": 2.0},
-         {"type": "Non-Compete", "sentences": [1], "score": 1.5},
-         {"type": "Notice Period To Terminate Renewal", "sentences": [2], "score": 1.0},
-         {"type": "Cap On Liability", "sentences": [3], "score": 1.0}]
+UNITS = [
+    {"text": "This Agreement is governed by the laws of the State of Delaware.", "start": 0, "end": 63},
+    {"text": "Distributor shall not compete for a period of two (2) years after termination.", "start": 64, "end": 142},
+    {"text": "Either party may stop renewal on thirty (30) days written notice.", "start": 143, "end": 208},
+    {"text": "Liability shall not exceed the fees paid.", "start": 209, "end": 250},
+]
+FOUND = [
+    {"type": "Governing Law", "sentences": [0], "score": 2.0},
+    {"type": "Non-Compete", "sentences": [1], "score": 1.5},
+    {"type": "Notice Period To Terminate Renewal", "sentences": [2], "score": 1.0},
+    {"type": "Cap On Liability", "sentences": [3], "score": 1.0},
+]
 
 
 def test_review_states():
@@ -27,8 +30,8 @@ def test_review_states():
     assert rows["Non-Compete"]["state"] == "deviation" and rows["Non-Compete"]["value"] == 730
     assert rows["Notice Period To Terminate Renewal"]["state"] == "ok"
     assert rows["Cap On Liability"]["state"] == "present"
-    assert rows["Termination For Convenience"]["state"] == "confirm"          # never says absent
-    assert rows["Uncapped Liability"]["state"] == "ok"                        # a flag rule: not found is fine
+    assert rows["Termination For Convenience"]["state"] == "confirm"  # never says absent
+    assert rows["Uncapped Liability"]["state"] == "ok"  # a flag rule: not found is fine
 
 
 def test_markdown_orders_deviations_first_and_disclaims():
