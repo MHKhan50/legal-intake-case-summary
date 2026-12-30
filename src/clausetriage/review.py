@@ -89,13 +89,20 @@ def main(argv: List[str] = None):
     ap.add_argument("--out")
     ap.add_argument("--k", type=int, default=3)
     ap.add_argument("--data", default="data")
+    ap.add_argument("--playbook", nargs="?", const="", default=None,
+                    help="also check the team's positions (JSON; without a file: the built-in example playbook)")
     a = ap.parse_args(argv)
     if a.contract == "train":
         return train(a.out or a.model, a.data)
     import joblib
 
     text = Path(a.contract).read_text(encoding="utf-8", errors="replace")
-    md = markdown(reading_list(text, joblib.load(a.model), a.k), Path(a.contract).name)
+    r = reading_list(text, joblib.load(a.model), a.k)
+    md = markdown(r, Path(a.contract).name)
+    if a.playbook is not None:
+        from . import playbook as pb
+        md += "\n" + pb.markdown(pb.review(r["found"], r["check"], r["units"], pb.load(a.playbook or None)),
+                                  Path(a.contract).name)
     if a.out:
         Path(a.out).write_text(md, encoding="utf-8")
     print(md)

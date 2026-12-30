@@ -53,6 +53,12 @@ it asks the lawyer to read. A type is listed as found only when its best sentenc
 point; every other type goes under "Not found by the model: confirm by reading", because the study shows misses
 (finding 5) and a triage tool must never assert that a clause is absent. Triage aid only, not legal advice.
 
+Add `--playbook` (or `--playbook examples/playbook.json` with your own positions) to check the found clauses against
+the team's positions: governing law, a liability cap, no uncapped liability, non-compete length, renewal notice and
+term, termination for convenience, liquidated damages. Each rule comes back as deviation (with the sentence quoted),
+ok, present, no value (read the clause) or confirm (the model did not find it). Values are read by rules from the
+marked sentences only; a lawyer checks every finding.
+
 Limits: trained on CUAD (US commercial contracts in English); contracts from other jurisdictions or in Urdu need
 their own annotated set, about 100 contracts by finding 3.
 

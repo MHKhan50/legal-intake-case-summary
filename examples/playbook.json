@@ -1,0 +1,10 @@
+{
+  "Governing Law": {"accept": ["England and Wales", "England", "Scotland"]},
+  "Cap On Liability": {"required": true},
+  "Uncapped Liability": {"flag": true},
+  "Non-Compete": {"max_days": 365},
+  "Notice Period To Terminate Renewal": {"max_days": 90},
+  "Renewal Term": {"max_days": 365},
+  "Termination For Convenience": {"required": true},
+  "Liquidated Damages": {"flag": true}
+}
