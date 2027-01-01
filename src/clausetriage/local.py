@@ -1,0 +1,106 @@
+"""UK and Pakistan contract points found by rules, and a Word copy with each point marked for the lawyer.
+
+UK points: UK GDPR data-processing terms (processor, sub-processors, breach notice, international transfers), the
+liability cap and what it is measured against, termination notice, and the courts or arbitration seat.
+Pakistan points: the Contract Act 1872, liquidated damages and Section 74 (reasonable compensation only), the
+Arbitration Act 1940, the courts named, stamp duty, and the Punjab or Sindh stamp laws.
+
+Each finding quotes the sentence and says what a lawyer usually checks. A point not found is never reported as
+absent: rules miss wording they were not written for. This is a review aid, not legal advice.
+"""
+
+from __future__ import annotations
+
+import re
+from pathlib import Path
+from typing import Dict, List
+
+from .extract import sentences
+
+RULES = [
+    # (jurisdiction, point, pattern, what to check)
+    ("UK", "Data processing (UK GDPR)", r"\b(UK GDPR|General Data Protection Regulation|Data Protection Act 2018|"
+     r"data processor|processor shall|processing of personal data)\b",
+     "Check the Article 28 terms: instructions, confidentiality, security, sub-processors, help with rights "
+     "requests, deletion or return at the end, and audits."),
+    ("UK", "Sub-processors", r"\bsub-?processors?\b",
+     "Check whether prior written consent or notice with a right to object is required, and the flow-down of terms."),
+    ("UK", "Personal data breach notice", r"\b(personal data breach|data breach|security incident)\b",
+     "Check the notice time (often 24 to 72 hours) and what must be reported; the controller has 72 hours to tell "
+     "the ICO."),
+    ("UK", "International transfers", r"\b(international (data )?transfer|transfer\w* outside the (UK|United Kingdom)|"
+     r"IDTA|international data transfer agreement|standard contractual clauses|adequacy)\b",
+     "Check the transfer tool (IDTA, UK Addendum to the EU SCCs, or adequacy) and any transfer risk assessment."),
+    ("UK", "Liability cap", r"\b(aggregate liability|total liability|liability .{0,40}shall not exceed|"
+     r"limited to (an amount equal to|the fees|the charges))\b",
+     "Check the cap amount, what it is measured against (fees paid or payable, a fixed sum), the period, and the "
+     "exclusions (death or personal injury by negligence, fraud cannot be excluded under UK law)."),
+    ("UK", "Termination notice", r"\b(terminate\w*|termination)\b.{0,80}\b(notice)\b",
+     "Check the notice period, who may terminate, for convenience or only for breach, and cure periods."),
+    ("UK", "Courts or seat", r"\b(courts of England|courts of Scotland|exclusive jurisdiction|non-exclusive "
+     r"jurisdiction|LCIA|seat of (the )?arbitration)\b",
+     "Check that the courts or seat match the governing law and where the client can enforce."),
+    ("Pakistan", "Contract Act 1872", r"\b(Contract Act,? 1872|Pakistan Contract Act)\b",
+     "The Act governs formation, consideration, breach and damages; check the governing-law clause names Pakistan."),
+    ("Pakistan", "Liquidated damages (Section 74)", r"\b(liquidated damages|penalty|Section 74)\b",
+     "Under Section 74 a court allows only reasonable compensation up to the stated sum, so check the amount is a "
+     "genuine pre-estimate of loss."),
+    ("Pakistan", "Arbitration Act 1940", r"\b(Arbitration Act,? 1940|arbitrat\w+)\b",
+     "Check the seat, the number of arbitrators and how they are appointed, and the language; foreign awards fall "
+     "under the Recognition and Enforcement (Arbitration Agreements and Foreign Arbitral Awards) Act 2011."),
+    ("Pakistan", "Courts named", r"\bcourts? (at|of|in) (Lahore|Karachi|Islamabad|Rawalpindi|Faisalabad|Peshawar|"
+     r"Quetta|Multan)\b",
+     "Check the chosen courts have jurisdiction (part of the cause of action arises there) and suit the client."),
+    ("Pakistan", "Stamp duty", r"\b(stamp duty|stamp paper|Stamp Act|e-stamp)\b",
+     "Check the stamp duty and who pays; an unstamped or under-stamped document cannot be used in evidence until "
+     "the duty and penalty are paid."),
+]
+
+
+def find(text: str) -> List[Dict]:
+    out, seen = [], set()
+    for sent in sentences(text):
+        for juris, point, pat, check in RULES:
+            if (point, sent) in seen:
+                continue
+            if re.search(pat, sent, re.I):
+                seen.add((point, sent))
+                out.append({"jurisdiction": juris, "point": point, "sentence": sent.strip(), "check": check})
+    return out
+
+
+def markdown(found: List[Dict], title: str) -> str:
+    lines = [f"# {title}: UK and Pakistan points", ""]
+    for juris in ("UK", "Pakistan"):
+        rows = [f for f in found if f["jurisdiction"] == juris]
+        lines += [f"## {juris} ({len(rows)})", ""]
+        lines += [f"- **{f['point']}**: \"{f['sentence']}\"\n  - Check: {f['check']}" for f in rows] or [
+            "- none found by the rules (read the contract: absence is not asserted)"]
+        lines.append("")
+    lines.append("A review aid for a lawyer, not legal advice.")
+    return "\n".join(lines) + "\n"
+
+
+def marked_docx(text: str, found: List[Dict], out: Path, author: str = "Clause Triage") -> Path:
+    """A Word copy of the contract, one paragraph per sentence block, each point highlighted with a comment that
+    says what to check. The original file is not changed."""
+    from docx import Document
+    from docx.enum.text import WD_COLOR_INDEX
+
+    by_sentence: Dict[str, List[Dict]] = {}
+    for f in found:
+        by_sentence.setdefault(f["sentence"], []).append(f)
+    doc = Document()
+    doc.add_heading("Contract with review marks", level=1)
+    doc.add_paragraph("Marked by rules for a lawyer's review; not legal advice. Comments say what to check.")
+    for para in re.split(r"\n\s*\n", text.strip()):
+        p = doc.add_paragraph()
+        for sent in sentences(para) or [para]:
+            run = p.add_run(sent.strip() + " ")
+            hits = by_sentence.get(sent.strip())
+            if hits:
+                run.font.highlight_color = WD_COLOR_INDEX.YELLOW
+                note = "\n".join(f"{h['jurisdiction']} · {h['point']}: {h['check']}" for h in hits)
+                doc.add_comment(run, text=note, author=author, initials="CT")
+    doc.save(out)
+    return out

@@ -22,14 +22,45 @@ def main(argv=None) -> int:
     c.add_argument("--lang", default="en", choices=["en", "ur"])
     c.add_argument("--user", default="lawyer")
     c.add_argument("--out", type=Path, default=Path("out"))
+    lc = sub.add_parser("local", help="UK (GDPR, liability cap, termination) and Pakistan (Contract Act 1872) "
+                        "points, and a Word copy with each point highlighted and commented")
+    lc.add_argument("contract", type=Path)
+    lc.add_argument("--docx", action="store_true", help="also write the marked Word copy")
+    lc.add_argument("--out", type=Path, default=Path("out"))
     r = sub.add_parser("register", help="one row per contract in a folder, and renewal reminders")
     r.add_argument("folder", type=Path)
     r.add_argument("--notice-days", type=int, default=90)
+    r.add_argument("--owners", type=Path, help="CSV of file,owner: who looks after each contract")
     r.add_argument("--out", type=Path, default=Path("out"))
     a = ap.parse_args(argv)
     a.out.mkdir(parents=True, exist_ok=True)
+    if a.cmd == "local":
+        from . import local
+
+        text = E.read_any(a.contract)
+        found = local.find(text)
+        md = a.out / f"{a.contract.stem}_uk_pk.md"
+        md.write_text(local.markdown(found, a.contract.name), encoding="utf-8")
+        print(f"{len(found)} points; written to {md}")
+        if a.docx:
+            out = local.marked_docx(text, found, a.out / f"{a.contract.stem}_marked.docx")
+            print(f"marked Word copy written to {out}")
+        return 0
     if a.cmd == "register":
         rows = E.register(a.folder)
+        if a.owners:
+            import csv
+
+            with open(a.owners, encoding="utf-8") as f:
+                owner = {r[0].strip(): r[1].strip() for r in csv.reader(f) if len(r) >= 2}
+            for r in rows:
+                r["owner"] = owner.get(r["file"], "")
+        from datetime import date, timedelta
+
+        for r in rows:
+            r["give_notice_by"] = (date.fromisoformat(r["end"]) - timedelta(days=a.notice_days)).isoformat() \
+                if r.get("end") else ""
+        rows.sort(key=lambda r: r["give_notice_by"] or "9999")
         E.write_csv(a.out / "contracts_register.csv", rows)
         (a.out / "renewals.ics").write_text(E.reminders(rows, a.notice_days), encoding="utf-8")
         print(f"{len(rows)} contracts; written to {a.out}/contracts_register.csv and renewals.ics")

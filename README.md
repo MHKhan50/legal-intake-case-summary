@@ -20,6 +20,8 @@ Rule-based tools that need no model, next to the reading list and the playbook r
 ```bash
 python -m clausetriage.tools_cli check contract.pdf --old contract_v1.docx --findings findings.json --lang ur
 python -m clausetriage.tools_cli register contracts/ --notice-days 90     # register CSV and renewal reminders (.ics)
+python -m clausetriage.tools_cli register contracts/ --owners owners.csv   # who looks after each, and the notice date
+python -m clausetriage.tools_cli local contract.docx --docx                # UK and Pakistan points, marked Word copy
 ```
 
 | Part | What it does |
@@ -258,6 +260,21 @@ make lint      # ruff lint and format check
 ```
 
 Every push runs lint and tests on GitHub Actions.
+
+## UK and Pakistan points, and a marked Word copy
+
+`tools_cli local` finds the points a UK or Pakistani lawyer usually checks, quotes each sentence, and says what to
+check:
+- **UK:** the UK GDPR processing terms, sub-processors, breach notice, international transfers, the liability cap
+  and what it is measured against, termination notice, and the courts or arbitration seat.
+- **Pakistan:** the Contract Act 1872, liquidated damages under Section 74 (reasonable compensation only), the
+  Arbitration Act 1940, the courts named, and stamp duty.
+
+With `--docx` it also writes a Word copy with each point highlighted and a comment saying what to check; the
+original file is not changed. A point the rules do not find is never reported as absent.
+
+`register --owners owners.csv` adds who looks after each contract and the last day to give notice, sorted soonest
+first. See `examples/services_agreement_uk_pk.txt`.
 
 ## Authors
 

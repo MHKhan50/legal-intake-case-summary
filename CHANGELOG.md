@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- UK (UK GDPR, liability cap, termination, seat) and Pakistan (Contract Act 1872, Section 74, Arbitration Act 1940, stamp duty) points; a Word copy with each point highlighted and commented; contract owners and notice dates in the register.
+
 All notable changes to this project, newest first.
 
 ## 2026-12-30
