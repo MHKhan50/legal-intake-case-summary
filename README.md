@@ -281,3 +281,14 @@ first. See `examples/services_agreement_uk_pk.txt`.
 **Muzammal Hussain**
 
 Software engineer, data scientist and AI researcher based in Glasgow, United Kingdom (ORCID: [0009-0001-2570-5686](https://orcid.org/0009-0001-2570-5686)).
+
+## Reading profiles: tender bids and Masmatix client contracts
+
+`clausetriage-tools local contract.pdf --profile tender` reads a tender's contract terms as a bidder would:
+liquidated damages, unlimited or high liability, bonds, payment days, termination for convenience, TUPE, insurance
+levels and key personnel. KÂTİP runs this during `analyse --contract-terms`.
+
+`--profile masmatix` reads a client's contract as a software supplier: IP (keep background IP, assign only after
+payment), milestones, acceptance, warranty, liability cap, indemnities, change requests, data protection,
+non-solicitation and source code. Every point lists what to check; a point not found is never asserted absent.
+Try `examples/tender_terms.txt` and `examples/client_contract_masmatix.txt` (both fictional).

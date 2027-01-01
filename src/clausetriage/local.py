@@ -57,6 +57,79 @@ RULES = [
 ]
 
 
+PROFILES = {
+    # A bidder reading a tender's contract terms (used by KÂTİP).
+    "tender": [
+        ("Liquidated damages", r"\b(liquidated damages|service credits?|delay payments?)\b",
+         "Price the risk: the rate, the cap, and whether it is the buyer's sole remedy for delay."),
+        ("Unlimited or high liability", r"\b(unlimited liability|liability .{0,60}(unlimited|shall not be limited)|"
+         r"\d{3,}% of the (contract|charges)|uncapped)\b",
+         "Check the cap against your insurance; ask a clarification question if liability is unlimited or above it."),
+        ("Performance bond or guarantee", r"\b(performance bond|parent company guarantee|bank guarantee|"
+         r"performance security|retention)\b",
+         "Check the amount, who can give it, and the cost of getting it before bidding."),
+        ("Payment terms", r"\b(pay\w*|invoices?)\b.{0,60}\b\d{1,3} days\b|\b\d{1,3} days\b.{0,40}\b(invoice|payment)\b",
+         "UK public buyers should pay undisputed invoices within 30 days; check the days and the invoicing route."),
+        ("Termination for convenience", r"\bterminat\w+ .{0,40}(for convenience|at any time|without cause)\b",
+         "Check the notice and what you are paid on early termination (costs committed, demobilisation)."),
+        ("TUPE", r"\b(TUPE|Transfer of Undertakings)\b",
+         "Staff may transfer: ask for the employee liability information and price pensions and redundancy risk."),
+        ("Insurance levels", r"\b(professional indemnity|public liability|employer'?s liability|cyber) insurance\b",
+         "Check the levels asked for against your policies (KÂTİP's library lists your certificates)."),
+        ("Key personnel", r"\b(key personnel|key staff|named individuals?)\b",
+         "Check replacement rules and whether named staff must stay for the whole contract."),
+    ],
+    # Masmatix as the software supplier, reading a client's contract.
+    "masmatix": [
+        ("Intellectual property", r"\b(intellectual property|IPR|copyright|assign\w* .{0,30}(rights|title))\b",
+         "Keep your pre-existing code and tools (background IP) and give a licence to them; assign only what is "
+         "written for this client, and only after payment."),
+        ("Payment milestones", r"\b(milestone|instal?ments?|deposit|upfront|payment schedule)\b",
+         "Tie payments to milestones with a deposit; check the days to pay and late-payment interest."),
+        ("Acceptance", r"\b(acceptance( test\w*)?|deemed accepted|sign-?off)\b",
+         "Set an acceptance window (e.g. 10 working days) after which the work is deemed accepted."),
+        ("Warranty", r"\b(warrant\w*|defects? (period|liability)|bug fix\w*)\b",
+         "Limit the warranty to fixing defects against the agreed specification for a fixed period."),
+        ("Liability cap", r"\b(aggregate liability|total liability|liability .{0,40}shall not exceed|"
+         r"limited to (an amount equal to|the fees))\b",
+         "Cap liability at the fees paid, and exclude indirect and consequential loss and loss of profit."),
+        ("Indemnity", r"\bindemnif\w+\b",
+         "Check for uncapped indemnities (often IP or data protection) and narrow them to your own breach."),
+        ("Change requests", r"\b(change request|change control|variation)\b",
+         "New work outside the specification should need a written change request with price and time."),
+        ("Data protection", r"\b(UK GDPR|data processor|personal data|Data Protection Act 2018)\b",
+         "If you handle the client's personal data, an Article 28 processor clause is needed."),
+        ("Non-solicitation", r"\b(non-?solicit\w*|poach\w*|employ .{0,30} staff)\b",
+         "Check the period and that it is mutual."),
+        ("Source code and escrow", r"\b(source code|escrow)\b",
+         "Decide whether source code is delivered, licensed or held in escrow, and when."),
+    ],
+}
+
+
+def find_profile(text: str, profile: str) -> List[Dict]:
+    """Points for a reading profile: 'tender' (a bidder) or 'masmatix' (a software supplier)."""
+    out, seen = [], set()
+    for sent in sentences(text):
+        for point, pat, check in PROFILES[profile]:
+            if (point, sent) not in seen and re.search(pat, sent, re.I):
+                seen.add((point, sent))
+                out.append({"jurisdiction": profile, "point": point, "sentence": sent.strip(), "check": check})
+    return out
+
+
+def profile_markdown(found: List[Dict], title: str, profile: str) -> str:
+    head = {"tender": "points for the bid", "masmatix": "points for Masmatix as supplier"}[profile]
+    lines = [f"# {title}: {head}", ""]
+    for point, _, check in PROFILES[profile]:
+        rows = [f for f in found if f["point"] == point]
+        lines.append(f"## {point}")
+        lines += [f"- \"{f['sentence']}\"" for f in rows] or ["- not found by the rules: read the contract for it"]
+        lines += [f"- Check: {check}", ""]
+    lines.append("A review aid, not legal advice. A point not found is not asserted to be absent.")
+    return "\n".join(lines) + "\n"
+
+
 def find(text: str) -> List[Dict]:
     out, seen = [], set()
     for sent in sentences(text):

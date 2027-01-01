@@ -26,6 +26,8 @@ def main(argv=None) -> int:
                         "points, and a Word copy with each point highlighted and commented")
     lc.add_argument("contract", type=Path)
     lc.add_argument("--docx", action="store_true", help="also write the marked Word copy")
+    lc.add_argument("--profile", choices=["uk-pk", "tender", "masmatix"], default="uk-pk",
+                    help="tender: a bidder's points (used by KÂTİP); masmatix: a software supplier's points")
     lc.add_argument("--out", type=Path, default=Path("out"))
     r = sub.add_parser("register", help="one row per contract in a folder, and renewal reminders")
     r.add_argument("folder", type=Path)
@@ -38,9 +40,14 @@ def main(argv=None) -> int:
         from . import local
 
         text = E.read_any(a.contract)
-        found = local.find(text)
-        md = a.out / f"{a.contract.stem}_uk_pk.md"
-        md.write_text(local.markdown(found, a.contract.name), encoding="utf-8")
+        if a.profile == "uk-pk":
+            found = local.find(text)
+            md = a.out / f"{a.contract.stem}_uk_pk.md"
+            md.write_text(local.markdown(found, a.contract.name), encoding="utf-8")
+        else:
+            found = local.find_profile(text, a.profile)
+            md = a.out / f"{a.contract.stem}_{a.profile}.md"
+            md.write_text(local.profile_markdown(found, a.contract.name, a.profile), encoding="utf-8")
         print(f"{len(found)} points; written to {md}")
         if a.docx:
             out = local.marked_docx(text, found, a.out / f"{a.contract.stem}_marked.docx")

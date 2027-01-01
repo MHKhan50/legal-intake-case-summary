@@ -1,0 +1,9 @@
+Software Development Agreement (fictional example)
+
+1. The Client shall pay a deposit of 30% on signing and the balance in instalments at each milestone.
+2. Payment is due within 60 days of invoice.
+3. All intellectual property rights in the deliverables shall be assigned to the Client on creation.
+4. The Supplier shall indemnify the Client against all losses arising from any claim that the software infringes third-party rights.
+5. The Client may run acceptance tests for 30 days; if no response is given the work is deemed accepted.
+6. The Supplier will process personal data on behalf of the Client in line with UK GDPR.
+7. The Supplier's total liability shall not exceed the fees paid in the 12 months before the claim.

@@ -18,6 +18,7 @@ encoder = ["sentence-transformers>=3.0"]
 
 [project.scripts]
 clausetriage = "clausetriage.run:main"
+clausetriage-tools = "clausetriage.tools_cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
