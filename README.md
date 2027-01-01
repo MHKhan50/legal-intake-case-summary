@@ -276,6 +276,18 @@ original file is not changed. A point the rules do not find is never reported as
 `register --owners owners.csv` adds who looks after each contract and the last day to give notice, sorted soonest
 first. See `examples/services_agreement_uk_pk.txt`.
 
+
+## Use it as an MCP server
+
+MCP (Model Context Protocol) is the open standard agents and AI apps use to find and call each other's tools.
+`clausetriage-mcp` (or `python -m clausetriage.mcp_server`) starts clausetriage as an MCP server over stdio, with no extra packages:
+its commands become tools that MUAVİN, other agents, or any MCP client can call. Commands that serve, send, publish
+or delete are not offered, so a person still takes those steps. A client configuration looks like:
+
+```json
+{"mcpServers": {"clausetriage": {"command": "clausetriage-mcp"}}}
+```
+
 ## Authors
 
 **Muzammal Hussain**

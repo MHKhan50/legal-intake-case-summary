@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- MCP server (`clausetriage-mcp`): the agent's commands as tools for other agents and MCP clients.
 - `local --profile tender|masmatix`: a bidder's and a software supplier's points; `clausetriage-tools` command.
 - UK (UK GDPR, liability cap, termination, seat) and Pakistan (Contract Act 1872, Section 74, Arbitration Act 1940, stamp duty) points; a Word copy with each point highlighted and commented; contract owners and notice dates in the register.
 
